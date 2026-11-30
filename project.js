@@ -126,7 +126,7 @@ function inject(pet) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `  <div class="card" data-item=${pet.breedgroup}>
+    `  <div class="card" data-item=${pet.breedgroup}data-category=${pet.category}>
     <div class="card-content">
     <h2 class="card-header">${pet.breed}</h2>
     <img class="card-img" src="${pet.img}" alt="" />
@@ -142,39 +142,70 @@ pets.forEach((pet) => {
 
 const buttons = document.querySelectorAll("card-button");
 console.log(buttons);
-
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    console.log(event.target.closest(".card").getAttributes("data-item"));
+    const card = event.target.closest(".card");
+    const ItemId = card.getAttribute("data-attributes");
+    showCartPopup(ItemId);
+
+    // console.log(event.target.closest(".card").getAttributes("data-item"));
     //go find item ina array
     //items[data-item]
   }),
 );
+// buttons.forEach((button) =>
+//   button.addEventListener("click", function (event) {
+//     console.log(event.target.closest(".card").getAttributes("data-item"));
+//     //go find item ina array
+//     //items[data-item]
+//   }),
+// );
 
-// function showCart() {
-//   document.querySelector(".pop").style.display = "flex";
-// }
-// showCart();
-function togglePopup() {
-  document.getElementById("popup").classList.toggle("show");
-}
-(function () {
-  $("#cart").on("click", function () {
-    $(".shopping-cart").fadeToggle("fast");
+function filterByCat(category) {
+  document.querySelectorAll(".cards").forEach((card) => {
+    let cardCat = card.getAttribute("data-category");
+    if (category === cardCat || category === "all") {
+      card.style.display = "flex";
+    } else {
+      card.style.display = "none";
+    }
   });
-})();
+}
+filterByCat("puppies");
+
+function showCart() {
+  document.querySelector(".pop").style.display = "flex";
+}
+showCart();
+
+function showCartPopup(ItemId) {
+  const pop = document.getElementById("pop");
+  pop.style.display = "block";
+  console.log(`${ItemId} added to cart`);
+}
+
+// function togglePopup() {
+//   document.getElementById("popup").classList.toggle("show");
+// }
+
+// (function () {
+//   $("#cart").on("click", function () {
+//     $(".shopping-cart").fadeToggle("fast");
+//   });
+// })();
+
 // cart = [];
 // total = 0;
 // function addToCarts(items, qty) {}
 // addToCarts("Abyssinian Guinea Pig", 2);
 // console.log(cart);
 
-const cart = 0;
-function addToCart(pet) {
-  if (cart[pet.name]) {
-    cart[pet.name].qty++;
-  } else {
-    cart[pet.name] = pet;
-  }
-}
-addToCart(pets);
+// const cart = 0;
+// function addToCart(pet) {
+//   if (cart[pet.name]) {
+//     cart[pet.name].qty++;
+//   } else {
+//     cart[pet.name] = pet;
+//   }
+// }
+// addToCart(pets);
