@@ -130,7 +130,7 @@ function inject(pet) {
     <div class="card-content">
     <h2 class="card-header">${pet.breed}</h2>
     <img class="card-img" src="${pet.img}" alt="" />
-    <p class= "card-price">$${pet.price}</p>
+    <p class= "card-price">${pet.price}</p>
     <button class="card-btn">Add to Cart</button>
     </div>
     </div>`,
@@ -167,7 +167,7 @@ function showCartPopup(ItemId) {
 // );
 
 function filterByCat(category) {
-  document.querySelectorAll(".cards").forEach((card) => {
+  document.querySelectorAll(".card").forEach((card) => {
     let cardCat = card.getAttribute("data-category");
     if (category === cardCat || category === "all") {
       card.style.display = "flex";
