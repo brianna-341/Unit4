@@ -176,8 +176,10 @@ function filterByCat(category) {
     }
   });
 }
-document.getElementById("filterP").addEventListener("click", filterByCat);
-
+document.getElementById("filterK").addEventListener("click", () => filterByCat("kittens"));
+document.getElementById("filterP").addEventListener("click", () => filterByCat("puppies"));
+document.getElementById("filterB").addEventListener("click", () => filterByCat("birds"));
+document.getElementById("filterR").addEventListener("click", () => filterByCat("Rodents"));
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
 }
