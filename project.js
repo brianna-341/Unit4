@@ -117,21 +117,21 @@ const pets = [
     img: "img/16.jpg",
   },
 ];
-function buyPetFilter(breeds, targetBreed) {
-  return breeds.filter((breeds) => breeds.category === targetBreed);
-}
-console.log(buyPetFilter(pets, "Rodents"));
+// function buyPetFilter(breeds, targetBreed) {
+//   return breeds.filter((breeds) => breeds.category === targetBreed);
+// }
+// console.log(buyPetFilter(pets, "Rodents"));
 
 function inject(pet) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `  <div class="card" data-item=${pet.breedgroup}data-category=${pet.category}>
+    `  <div class="card" data-item=${pet.breedgroup}data-category="${pet.category}">
     <div class="card-content">
     <h2 class="card-header">${pet.breed}</h2>
     <img class="card-img" src="${pet.img}" alt="" />
     <p class= "card-price">$${pet.price}</p>
-    <button onclick="addToCart(${pet.name},${pet.price})" class="card-btn">Add to Cart</button>
+    <button class="card-btn">Add to Cart</button>
     </div>
     </div>`,
   );
@@ -153,6 +153,11 @@ buttons.forEach((button) =>
     //items[data-item]
   }),
 );
+function showCartPopup(ItemId) {
+  const popup = document.getElementById("pop");
+  popup.style.display = "block";
+  console.log(`${ItemId} added to cart`);
+}
 // buttons.forEach((button) =>
 //   button.addEventListener("click", function (event) {
 //     console.log(event.target.closest(".card").getAttributes("data-item"));
@@ -171,29 +176,23 @@ function filterByCat(category) {
     }
   });
 }
-filterByCat("puppies");
+document.getElementById("filterP").addEventListener("click", filterByCat);
 
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
 }
 showCart();
 
-function showCartPopup(ItemId) {
-  const pop = document.getElementById("pop");
-  pop.style.display = "block";
-  console.log(`${ItemId} added to cart`);
-}
-
 // function togglePopup() {
 //   document.getElementById("popup").classList.toggle("show");
 // }
 
-// (function () {
-//   $("#cart").on("click", function () {
-//     $(".shopping-cart").fadeToggle("fast");
-//   });
-// })();
-
+(function () {
+  $("#cart").on("click", function () {
+    $(".shopping-cart").fadeToggle("fast");
+  });
+})();
+/*
 // cart = [];
 // total = 0;
 // function addToCarts(items, qty) {}
@@ -209,3 +208,4 @@ function showCartPopup(ItemId) {
 //   }
 // }
 // addToCart(pets);
+*/
