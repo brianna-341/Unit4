@@ -165,7 +165,7 @@ function showCartPopup(ItemId) {
 //     //items[data-item]
 //   }),
 // );
-
+let category = "all"
 function filterByCat(category) {
   document.querySelectorAll(".card").forEach((card) => {
     let cardCat = card.getAttribute("data-category");
