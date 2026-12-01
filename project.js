@@ -126,7 +126,7 @@ function inject(pet) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `  <div class="card" data-item=${pet.breedgroup}data-category="${pet.category}">
+    `  <div class="card" data-item=${pet.breedgroup} data-category="${pet.category}">
     <div class="card-content">
     <h2 class="card-header">${pet.breed}</h2>
     <img class="card-img" src="${pet.img}" alt="" />
