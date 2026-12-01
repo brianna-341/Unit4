@@ -54,7 +54,7 @@ const pets = [
   {
     breed: "Himalayn",
     breedgroup: "Long Haired",
-    category: "birds",
+    category: "kittens",
     price: 1507,
     img: "img/8.jpg",
   },
@@ -180,6 +180,8 @@ document.getElementById("filterK").addEventListener("click", () => filterByCat("
 document.getElementById("filterP").addEventListener("click", () => filterByCat("puppies"));
 document.getElementById("filterB").addEventListener("click", () => filterByCat("birds"));
 document.getElementById("filterR").addEventListener("click", () => filterByCat("Rodents"));
+
+document.getElementById("filterAll").addEventListener("click", () => filterByCat("all"));
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
 }
