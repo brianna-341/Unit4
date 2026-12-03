@@ -209,12 +209,13 @@ btnC.addEventListener("click", function () {
   const popC = document.getElementById("popclose");
   popC.style.display = "none";
 });
-function hideCartPopup(ItemId) {
-  const popup = document.getElementById("pop");
-  popup.style.display = "none";
+function hideCartPopup() {
+  document.getElementById("pop").style.display = "none";
 }
-document.getElementById("popclose").addEventListener("click", () => hideCart());
 
+document
+  .getElementById("popclose")
+  .addEventListener("click", hideCartPopup);
 // function showCart() {
 //   document.querySelector(".pop").style.display = "flex";
 // }
