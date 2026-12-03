@@ -178,7 +178,7 @@ buttons.forEach((button) =>
     const card = event.target.closest(".card");
     const ItemId = card.getAttribute("data-item");
     showCartPopup(ItemId);
-
+    addToCart(pets)
     //THIS PRINTS AGAIN console.log(event.target.closest(".card").getAttribute("data-item"));
     // go find item ina array
     //items[data-item]
@@ -211,7 +211,7 @@ function addToCart(pet) {
     cart[pet.name] = pet;
   }
 }
-addToCart(pets);
+
 
 //splice to remove items from cart
 //let x = cart
