@@ -117,18 +117,13 @@ const pets = [
     img: "img/16.jpg",
   },
 ];
-// function buyPetFilter(breeds, targetBreed) {
-//   return breeds.filter((breeds) => breeds.category === targetBreed);
-// }
-// console.log(buyPetFilter(pets, "Rodents"));
-
 // buttons.forEach((button) =>
 //   button.addEventListener("click", function (event) {
 //     console.log(event.target.closest(".card").getAttributes("data-item"));
 //     //go find item ina array
 //     //items[data-item]
 //   }),
-// );
+// );     FOR REFERENCE
 
 let category = "all";
 function filterByCat(category) {
@@ -157,9 +152,6 @@ document
   .getElementById("filterAll")
   .addEventListener("click", () => filterByCat("all"));
 
-// function togglePopup() {
-//   document.getElementById("popup").classList.toggle("show");
-// }
 
 function inject(pet) {
   const container = document.querySelector(".container");
@@ -187,7 +179,7 @@ buttons.forEach((button) =>
     const ItemId = card.getAttribute("data-item");
     showCartPopup(ItemId);
 
-    //this prints again console.log(event.target.closest(".card").getAttribute("data-item"));
+    //THIS PRINTS AGAIN console.log(event.target.closest(".card").getAttribute("data-item"));
     // go find item ina array
     //items[data-item]
   }),
@@ -202,7 +194,7 @@ function showCartPopup(ItemId) {
 //   $("#cart").on("click", function () {
 //     $(".shopping-cart").fadeToggle("fast");
 //   });
-// });
+// }); IDKK
 
 function hideCartPopup() {
   document.getElementById("pop").style.display = "none";
@@ -211,22 +203,26 @@ document
   .getElementById("popclose")
   .addEventListener("click", hideCartPopup);
 
-// const cart = 0;
-// function addToCart(pet) {
-//   if (cart[pet.name]) {
-//     cart[pet.name].qty++;
-//   } else {
-//     cart[pet.name] = pet;
-//   }
-// }
-// addToCart(pets);
+const cart = [];
+function addToCart(pet) {
+  if (cart[pet.name]) {
+    cart[pet.name].qty++;
+  } else {
+    cart[pet.name] = pet;
+  }
+}
+addToCart(pets);
 
 //splice to remove items from cart
-//let x = cart[ouiou,hjkyum,kyu]
+//let x = cart
 //x.splice(1,1) position of item and removie 1 item
 //console.log(x)
 
 /*
+// function togglePopup() {
+//   document.getElementById("popup").classList.toggle("show");
+// }
+
 // cart = [];
 // total = 0;
 // function addToCarts(items, qty) {}
