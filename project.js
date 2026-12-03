@@ -169,7 +169,7 @@ function inject(pet) {
     <div class="card-content">
     <h2 class="card-header">${pet.breed}</h2>
     <img class="card-img" src="${pet.img}" alt="" />
-    <p class= "card-price">$${pet.price}</p>
+    <p class= "card-price">${pet.price}</p>
     <button class="card-btn">Add to Cart</button>
     </div>
     </div>`,
