@@ -203,15 +203,15 @@ document
   .getElementById("popclose")
   .addEventListener("click", hideCartPopup);
 
-const cart = [];
-function addToCart(pet) {
-  if (cart[pet.breed]) {
-    cart[pet.breed].qty++;
-  } else {
-    cart.[pet.breed] = pet;
-  }
-}
-console.log(cart)
+// const cart = [];
+// function addToCart(pet) {
+//   if (cart[pet.breed]) {
+//     cart[pet.breed].qty++;
+//   } else {
+//     cart.[pet.breed] = pet;
+//   }
+// }
+// console.log(cart)
 
 //splice to remove items from cart
 //let x = cart
