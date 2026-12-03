@@ -203,12 +203,12 @@ function showCartPopup(ItemId) {
 //     $(".shopping-cart").fadeToggle("fast");
 //   });
 // });
-const btnC = document.querySelector(".cart-btn");
-console.log(btnC);
-btnC.addEventListener("click", function () {
-  const popC = document.getElementById("popclose");
-  popC.style.display = "none";
-});
+// const btnC = document.querySelector(".cart-btn");
+// console.log(btnC);
+// btnC.addEventListener("click", function () {
+//   const popC = document.getElementById("popclose");
+//   popC.style.display = "none";
+// });
 function hideCartPopup() {
   document.getElementById("pop").style.display = "none";
 }
