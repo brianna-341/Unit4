@@ -205,13 +205,13 @@ document
 
 const cart = [];
 function addToCart(pet) {
-  if (cart[pet.name]) {
-    cart[pet.name].qty++;
+  if (cart[pet.breed]) {
+    cart[pet.breed].qty++;
   } else {
-    cart[pet.name] = pet;
+    cart.[pet.breed] = pet;
   }
 }
-
+console.log(cart)
 
 //splice to remove items from cart
 //let x = cart
