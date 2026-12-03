@@ -203,26 +203,13 @@ function showCartPopup(ItemId) {
 //     $(".shopping-cart").fadeToggle("fast");
 //   });
 // });
-// const btnC = document.querySelector(".cart-btn");
-// console.log(btnC);
-// btnC.addEventListener("click", function () {
-//   const popC = document.getElementById("popclose");
-//   popC.style.display = "none";
-// });
+
 function hideCartPopup() {
   document.getElementById("pop").style.display = "none";
 }
-
 document
   .getElementById("popclose")
   .addEventListener("click", hideCartPopup);
-// function showCart() {
-//   document.querySelector(".pop").style.display = "flex";
-// }
-
-// function hideCart() {
-//   document.querySelector(".pop").style.display = "none";
-// }
 
 // const cart = 0;
 // function addToCart(pet) {
