@@ -78,11 +78,25 @@ word-wrap: break-word;
   display: none;
   width: 500px;
   height: 500px;
-  position: absolute;
+  position: fixed;
   top: 50%;
   left: 50%;
   background-color: red;
   transform: translate(-50%, -50%);
+}
+
+
+.cart-btn{
+ 
+    height: 4rem;
+    padding:0.8rem ;
+    background-color: hsl(216, 100%, 80%);
+    font-size: 2rem;
+    cursor:pointer;
+    border-radius: 2rem;
+    margin-top: 1rem;
+   
+    
 }
 .shopping-cart{
   display:none

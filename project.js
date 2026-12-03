@@ -169,7 +169,7 @@ function inject(pet) {
     <div class="card-content">
     <h2 class="card-header">${pet.breed}</h2>
     <img class="card-img" src="${pet.img}" alt="" />
-    <p class= "card-price">${pet.price}</p>
+    <p class= "card-price">$${pet.price}</p>
     <button class="card-btn">Add to Cart</button>
     </div>
     </div>`,
@@ -198,36 +198,40 @@ function showCartPopup(ItemId) {
   console.log(`${ItemId} added to cart`);
 }
 
-(function () {
-  $(".cart").on("click", function () {
-    $(".shopping-cart").fadeToggle("fast");
-  });
-});
-const btnC = document.querySelectorAll(".cart-btn");
+// (function () {
+//   $("#cart").on("click", function () {
+//     $(".shopping-cart").fadeToggle("fast");
+//   });
+// });
+const btnC = document.querySelector(".cart-btn");
 console.log(btnC);
-buttons.forEach((btn) =>
-  btn.addEventListener("click", function (event) {
-    hideCart();
-  }),
-);
-function showCart() {
-  document.querySelector(".pop").style.display = "flex";
+btnC.addEventListener("click", function () {
+  const popC = document.getElementById("popclose");
+  popC.style.display = "none";
+});
+function hideCartPopup(ItemId) {
+  const popup = document.getElementById("pop");
+  popup.style.display = "none";
 }
-showCart();
+document.getElementById("popclose").addEventListener("click", () => hideCart());
 
-function hideCart() {
-  document.querySelector(".pop").style.display = "none";
-}
-hideCart();
-const cart = 0;
-function addToCart(pet) {
-  if (cart[pet.name]) {
-    cart[pet.name].qty++;
-  } else {
-    cart[pet.name] = pet;
-  }
-}
-addToCart(pets);
+// function showCart() {
+//   document.querySelector(".pop").style.display = "flex";
+// }
+
+// function hideCart() {
+//   document.querySelector(".pop").style.display = "none";
+// }
+
+// const cart = 0;
+// function addToCart(pet) {
+//   if (cart[pet.name]) {
+//     cart[pet.name].qty++;
+//   } else {
+//     cart[pet.name] = pet;
+//   }
+// }
+// addToCart(pets);
 
 //splice to remove items from cart
 //let x = cart[ouiou,hjkyum,kyu]
