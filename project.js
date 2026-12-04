@@ -180,10 +180,10 @@ buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     const card = event.target.closest(".card");
     const petId = card.getAttribute("data-item");
-    const pet = pet.find(petIN => pets.breed === petIN);
+
     
     showCartPopup(petId);
-    // addToCart(petId);
+    addToCart(petId);
     //THIS PRINTS AGAIN console.log(event.target.closest(".card").getAttribute("data-item"));
     // go find item ina array
     //items[data-item]
@@ -225,16 +225,16 @@ document
   .getElementById("popclose")
   .addEventListener("click", hideCartPopup);
 
-// const cart = {};
+const cart = {};
 
-// function addToCart(breed) {
-//   const pet = pets.find((pet) => pet.breed === breed);
-//   if (cart[breed]) {
-//     cart[breed].qty++;
-//   } else {
-//     cart[breed] = pet;
-//   }
-// console.log(cart)
+function addToCart(breed) {
+  const pet = pets.find((pet) => pet.breed === breed);
+  if (cart[breed]) {
+    cart[breed].qty++;
+  } else {
+    cart[breed] = pet;
+  }
+console.log(cart)
 
 //splice to remove items from cart
 //let x = cart
@@ -248,4 +248,4 @@ document
 // function addToCarts(items, qty) {}
 // addToCarts("Abyssinian Guinea Pig", 2);
 // console.log(cart);
-*/
+
