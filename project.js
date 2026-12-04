@@ -177,6 +177,7 @@ buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     const card = event.target.closest(".card");
     const ItemId = card.getAttribute("data-item");
+    
     showCartPopup(ItemId);
     addToCart(ItemId)
     //THIS PRINTS AGAIN console.log(event.target.closest(".card").getAttribute("data-item"));
@@ -184,6 +185,7 @@ buttons.forEach((button) =>
     //items[data-item]
   }),
 );
+//EXPLANATION: When card-btn clicked it targets the closest card(btn on card) and gets the data-item (which is pets.breed) then/+ inputs into the following functions ... showCartPopup + addToCart/ showCartPopup makes popup appear and display that (data.breed was added 4 coding purposes?) / addToCart should get the card array of a pet to add into a blank Cart which is like past projects.
 function showCartPopup(ItemId) {
   const popup = document.getElementById("pop");
   popup.style.display = "block";
@@ -204,7 +206,7 @@ document
   .addEventListener("click", hideCartPopup);
 
 const cart = [];
-function addToCart(ItemId) {
+function addToCart(pet) {
   if (cart[pet.breed]) {
     cart[pet.breed].qty++;
   } else {
