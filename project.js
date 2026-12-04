@@ -179,7 +179,7 @@ buttons.forEach((button) =>
     const ItemId = card.getAttribute("data-item");
     
     showCartPopup(ItemId);
-    addToCart(ItemId)
+    // addToCart(ItemId)
     //THIS PRINTS AGAIN console.log(event.target.closest(".card").getAttribute("data-item"));
     // go find item ina array
     //items[data-item]
@@ -205,15 +205,15 @@ document
   .getElementById("popclose")
   .addEventListener("click", hideCartPopup);
 
-const cart = [];
-function addToCart(pet) {
-  if (cart[pet.breed]) {
-    cart[pet.breed].qty++;
-  } else {
-    cart.[pet.breed] = pet;
-  }
-}
-console.log(cart)
+// const cart = [];
+// function addToCart(pet) {
+//   if (cart[pet.breed]) {
+//     cart[pet.breed].qty++;
+//   } else {
+//     cart.[pet.breed] = pet;
+//   }
+// }
+// console.log(cart)
 
 //splice to remove items from cart
 //let x = cart
