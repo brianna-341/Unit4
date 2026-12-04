@@ -116,7 +116,10 @@ const pets = [
     price: 2378,
     img: "img/16.jpg",
   },
-];
+];//NOTES: pets is a constant array of objects / Property Key:Value / array is a list
+//NOTES CONT: for cart should be an empty array that should take in pets.breed and pets.price to add to total
+
+
 // buttons.forEach((button) =>
 //   button.addEventListener("click", function (event) {
 //     console.log(event.target.closest(".card").getAttributes("data-item"));
@@ -176,20 +179,31 @@ console.log(buttons);
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     const card = event.target.closest(".card");
-    const ItemId = card.getAttribute("data-item");
+    const petId = card.getAttribute("data-item");
+    const pet = pet.find(petIN => pets.breed === petIN);
     
-    showCartPopup(ItemId);
-    // addToCart(ItemId)
+    showCartPopup(petId);
+    addToCart(petId);
     //THIS PRINTS AGAIN console.log(event.target.closest(".card").getAttribute("data-item"));
     // go find item ina array
     //items[data-item]
   }),
 );
+
+// const cart = {Shoes:{name: "Shoes", price:80,qty:4}}
+// function addToCart(item){
+//   if (cart[item.name]){
+//     cart[item.name].qty++
+//   }else {
+//     cart[item.name] = item
+//   }
+// }
+// addToCart({name:"watch",price:80,qty:1})
 //EXPLANATION: When card-btn clicked it targets the closest card(btn on card) and gets the data-item (which is pets.breed) then/+ inputs into the following functions ... showCartPopup + addToCart/ showCartPopup makes popup appear and display that (data.breed was added 4 coding purposes?) / addToCart should get the card array of a pet to add into a blank Cart which is like past projects.
-function showCartPopup(ItemId) {
+function showCartPopup(petId) {
   const popup = document.getElementById("pop");
   popup.style.display = "block";
-  console.log(`${ItemId} added to cart`);
+  console.log(`${petId} added to cart`);
 }
 
 // (function () {
@@ -211,25 +225,23 @@ document
   .getElementById("popclose")
   .addEventListener("click", hideCartPopup);
 
-// const cart = [];
-// function addToCart(pet) {
-//   if (cart[pet.breed]) {
-//     cart[pet.breed].qty++;
-//   } else {
-//     cart.[pet.breed] = pet;
-//   }
-// }
-// console.log(cart)
+const cart = {};
+
+function addToCart(breed) {
+  const pet = pets.find((pet) => pet.breed === breed);
+  if (cart[breed]) {
+    cart[breed].qty++;
+  } else {
+    cart[breed] = pet;
+  }
+console.log(cart)
 
 //splice to remove items from cart
 //let x = cart
 //x.splice(1,1) position of item and removie 1 item
 //console.log(x)
 
-/*
-// function togglePopup() {
-//   document.getElementById("popup").classList.toggle("show");
-// }
+
 
 // cart = [];
 // total = 0;
