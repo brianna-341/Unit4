@@ -198,6 +198,12 @@ function showCartPopup(ItemId) {
 //   });
 // }); IDKK
 
+function showBTNCartPopup() {
+  document.getElementById("pop").style.display = "block";
+}
+document
+  .getElementById("popopen")
+  .addEventListener("click", showBTNCartPopup);
 function hideCartPopup() {
   document.getElementById("pop").style.display = "none";
 }
