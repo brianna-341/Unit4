@@ -178,7 +178,7 @@ buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     const card = event.target.closest(".card");
     const petId = card.getAttribute("data-item");
-    const petC = pets.find((pet) => pet.breed === petId);
+    // const pet = pets.find((pet) => pet.breed === petId);
 
     showCartPopup(petId);
     addToCart(petId);
@@ -212,6 +212,7 @@ function showCartPopup(petId) {
 // }); IDKK
 
 function showBTNCartPopup() {
+  showCart();
   document.getElementById("pop").style.display = "block";
 }
 document.getElementById("popopen").addEventListener("click", showBTNCartPopup);
@@ -222,15 +223,31 @@ document.getElementById("popclose").addEventListener("click", hideCartPopup);
 
 const cart = {};
 
-function addToCart(breed) {
+function addToCart(petId) {
   const pet = pets.find((pet) => pet.breed === petId);
-  if (cart[breed]) {
-    cart[breed].qty++;
+  if (cart[petId]) {
+    cart[petId].qty++;
   } else {
-    cart[breed] = pet;
+    cart[petId] = { ...pet, qty: 1 };
   }
-  console.log(cart);
+  showCart();
 }
+function showCart() {
+  const cartItems = document.getElementById("cart-items");
+  const items = Object.values(cart);
+
+  if (items.length === 0) {
+    cartItems.textContent = "Your cart is empty.";
+    return;
+  }
+  cartItems.innerHTML = items
+    .map(
+      (item) =>
+        `<p>${item.breed} — $${item.price} × ${item.qty} = $${item.price * item.qty}</p>`,
+    )
+    .join("");
+}
+
 //splice to remove items from cart
 //let x = cart
 //x.splice(1,1) position of item and removie 1 item
