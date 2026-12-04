@@ -180,10 +180,10 @@ buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     const card = event.target.closest(".card");
     const petId = card.getAttribute("data-item");
-
+const pet = pets.find((pet) => pet.breed === breed);
     
     showCartPopup(petId);
-    // addToCart(petId);
+    addToCart(petId);
     //THIS PRINTS AGAIN console.log(event.target.closest(".card").getAttribute("data-item"));
     // go find item ina array
     //items[data-item]
@@ -200,6 +200,7 @@ buttons.forEach((button) =>
 // }
 // addToCart({name:"watch",price:80,qty:1})
 //EXPLANATION: When card-btn clicked it targets the closest card(btn on card) and gets the data-item (which is pets.breed) then/+ inputs into the following functions ... showCartPopup + addToCart/ showCartPopup makes popup appear and display that (data.breed was added 4 coding purposes?) / addToCart should get the card array of a pet to add into a blank Cart which is like past projects.
+
 function showCartPopup(petId) {
   const popup = document.getElementById("pop");
   popup.style.display = "block";
@@ -225,16 +226,16 @@ document
   .getElementById("popclose")
   .addEventListener("click", hideCartPopup);
 
-// const cart = {};
+const cart = {};
 
-// function addToCart(breed) {
-//   const pet = pets.find((pet) => pet.breed === breed);
-//   if (cart[breed]) {
-//     cart[breed].qty++;
-//   } else {
-//     cart[breed] = pet;
-//   }
-// console.log(cart)
+function addToCart(breed) {
+  const pet = pets.find((pet) => pet.breed === breed);
+  if (cart[breed]) {
+    cart[breed].qty++;
+  } else {
+    cart[breed] = pet;
+  }
+console.log(cart)
 
 //splice to remove items from cart
 //let x = cart
