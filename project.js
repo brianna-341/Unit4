@@ -116,9 +116,8 @@ const pets = [
     price: 2378,
     img: "img/16.jpg",
   },
-];//NOTES: pets is a constant array of objects / Property Key:Value / array is a list
+]; //NOTES: pets is a constant array of objects / Property Key:Value / array is a list
 //NOTES CONT: for cart should be an empty array that should take in pets.breed and pets.price to add to total
-
 
 // buttons.forEach((button) =>
 //   button.addEventListener("click", function (event) {
@@ -155,7 +154,6 @@ document
   .getElementById("filterAll")
   .addEventListener("click", () => filterByCat("all"));
 
-
 function inject(pet) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
@@ -180,8 +178,8 @@ buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     const card = event.target.closest(".card");
     const petId = card.getAttribute("data-item");
-const pet = pets.find((pet) => pet.breed === breed);
-    
+    const petC = pets.find((pet) => pet.breed === petId);
+
     showCartPopup(petId);
     addToCart(petId);
     //THIS PRINTS AGAIN console.log(event.target.closest(".card").getAttribute("data-item"));
@@ -216,37 +214,30 @@ function showCartPopup(petId) {
 function showBTNCartPopup() {
   document.getElementById("pop").style.display = "block";
 }
-document
-  .getElementById("popopen")
-  .addEventListener("click", showBTNCartPopup);
+document.getElementById("popopen").addEventListener("click", showBTNCartPopup);
 function hideCartPopup() {
   document.getElementById("pop").style.display = "none";
 }
-document
-  .getElementById("popclose")
-  .addEventListener("click", hideCartPopup);
+document.getElementById("popclose").addEventListener("click", hideCartPopup);
 
 const cart = {};
 
 function addToCart(breed) {
-  const pet = pets.find((pet) => pet.breed === breed);
+  const pet = pets.find((pet) => pet.breed === petId);
   if (cart[breed]) {
     cart[breed].qty++;
   } else {
     cart[breed] = pet;
   }
-console.log(cart)
-
+  console.log(cart);
+}
 //splice to remove items from cart
 //let x = cart
 //x.splice(1,1) position of item and removie 1 item
 //console.log(x)
-
-
 
 // cart = [];
 // total = 0;
 // function addToCarts(items, qty) {}
 // addToCarts("Abyssinian Guinea Pig", 2);
 // console.log(cart);
-
