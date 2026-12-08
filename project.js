@@ -246,7 +246,7 @@ function showCart() {
 
   for (const item of items) {
     cartItems.innerHTML +=
-      `<p>${item.breed} — $${item.price} × ${item.qty} = $${item.price * item.qty}</p>`;
+      `<p>${item.breed} — $${item.price} qty: ${item.qty}</p>`;
   }
 }
 
