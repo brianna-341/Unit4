@@ -241,12 +241,13 @@ function showCart() {
     cartItems.textContent = "Your cart is empty.";
     return;
   }
-  cartItems.innerHTML = items
-    .map(
-      (item) =>
-        `<p>${item.breed} — $${item.price} × ${item.qty} = $${item.price * item.qty}</p>`,
-    )
 
+  cartItems.innerHTML = "";
+
+  for (const item of items) {
+    cartItems.innerHTML +=
+      `<p>${item.breed} — $${item.price} × ${item.qty} = $${item.price * item.qty}</p>`;
+  }
 }
 
 
