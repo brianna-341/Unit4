@@ -244,7 +244,7 @@ function showCart() {
   cartItems.innerHTML = "";
   for (const item of items) {
     cartItems.innerHTML +=
-      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button id="rem" class="remove-btn" data-item="${item.breed}">Remove</button></p>`;
+      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button class="remove-btn" data-item="${item.breed}">Remove</button></p>`;
   }
 }
 function removeItem(petId) {
