@@ -232,6 +232,7 @@ function addToCart(petId) {
   }
   showCart();
 }
+
 function showCart() {
   const cartItems = document.getElementById("cart-items");
   const items = Object.values(cart);
@@ -239,19 +240,15 @@ function showCart() {
   if (items.length === 0) {
     cartItems.textContent = "Your cart is empty.";
     return;
-  }else (items.length >0)
-  
+  }
+  cartItems.innerHTML = items
     .map(
       (item) =>
-        `<h2>Cart</h2>
-        <div class="pop-content">
-        <div class= "cart">
-        <p>${item.breed} — $${item.price} × ${item.qty} = $${item.price * item.qty}</p>
-        <div id="cart-items">Your cart is empty.</div></div>
-            <button id="popclose" class="cart-btn">Close</button>
-       `,
+        `<p>${item.breed} — $${item.price} × ${item.qty} = $${item.price * item.qty}</p>`,
     )
+
 }
+
 
 //splice to remove items from cart
 //let x = cart
