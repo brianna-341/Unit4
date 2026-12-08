@@ -244,11 +244,11 @@ function showCart() {
   cartItems.innerHTML = "";
   for (const item of items) {
     cartItems.innerHTML +=
-      `<p>${item.breed} — $${item.price} qty: ${item.qty}</p>`;
+      `<p>${item.breed} — $${item.price} qty: ${item.qty}</p><div id="rem">🗑️</div>`;
   }
 }
 function removeItems(item){
-   const cartItems = document.getElementById("cart-items");
+   const remove = document.getElementById("rem");
   const items = Object.values(cart);
 
 if (item = cart[item])
