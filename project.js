@@ -254,11 +254,13 @@ function removeItem(petId) {
     delete cart[petId];
   }
   showCart();
-}document.getElementById("cart-items").addEventListener("click", (event) => {
-  const button = event.target.closest(".remove-btn");
-  if (!button) return;
-  removeItem();
-});
+}const popbuttons = document.querySelectorAll(".remove-btn");
+console.log(popbuttons);
+popbuttons.forEach((popbutton) =>
+  popbutton.addEventListener("click", function (event) {
+    const popbutton = event.target.closest(".remove-btn");
+    removeItem(item)
+  }
 //splice to remove items from cart
 //let x = cart
 //x.splice(1,1) position of item and removie 1 item
