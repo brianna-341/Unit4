@@ -241,16 +241,21 @@ function showCart() {
     cartItems.textContent = "Your cart is empty.";
     return;
   }
-
   cartItems.innerHTML = "";
-
   for (const item of items) {
     cartItems.innerHTML +=
       `<p>${item.breed} — $${item.price} qty: ${item.qty}</p>`;
   }
 }
+function removeItems(item){
+   const cartItems = document.getElementById("cart-items");
+  const items = Object.values(cart);
 
-
+if (item = cart[item])
+  cart.splice(1,1)
+console.log(cart)
+else cart[item] = { ...pet, qty: 1 };
+}
 //splice to remove items from cart
 //let x = cart
 //x.splice(1,1) position of item and removie 1 item
