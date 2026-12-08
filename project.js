@@ -244,7 +244,7 @@ function showCart() {
   cartItems.innerHTML = "";
   for (const item of items) {
     cartItems.innerHTML +=
-      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button class="remove-btn" data-item="${item.breed}">Remove</button></p>`;
+      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button id="rem" class="remove-btn" data-item="${item.breed}">Remove</button></p>`;
   }
 }
 function removeItem(petId) {
@@ -254,7 +254,8 @@ function removeItem(petId) {
     delete cart[petId];
   }
   showCart();
-}
+}document.getElementById("rem").addEventListener("click", removeItem);
+
 //splice to remove items from cart
 //let x = cart
 //x.splice(1,1) position of item and removie 1 item
