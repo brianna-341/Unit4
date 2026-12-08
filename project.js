@@ -239,13 +239,18 @@ function showCart() {
   if (items.length === 0) {
     cartItems.textContent = "Your cart is empty.";
     return;
-  }
-  cartItems.innerHTML = items
+  }else (items.length >0)
+  
     .map(
       (item) =>
-        `<p>${item.breed} — $${item.price} × ${item.qty} = $${item.price * item.qty}</p>`,
+        `<h2>Cart</h2>
+        <div class="pop-content">
+        <div class= "cart">
+        <p>${item.breed} — $${item.price} × ${item.qty} = $${item.price * item.qty}</p>
+        <div id="cart-items">Your cart is empty.</div></div>
+            <button id="popclose" class="cart-btn">Close</button>
+       `,
     )
-    .join("");
 }
 
 //splice to remove items from cart
