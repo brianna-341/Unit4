@@ -269,7 +269,7 @@ function showCart() {
     cartItems.innerHTML +=
       `<p>${petId.breed} — $${petId.price} qty: ${petId.qty}<button class="remove-btn" data-item="${petId.breed}">🗑️</button></p>`;
   } 
-  hcartItems.innerHTML += `<h3>Cart total: $${getCartTotal()}</h3>`;
+  cartItems.innerHTML += `<h3>Cart total: $${getCartTotal()}</h3>`;
 
 }
 
