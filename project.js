@@ -221,7 +221,7 @@ function hideCartPopup() {
 }
 document.getElementById("popclose").addEventListener("click", hideCartPopup);
 
-const cart = {};
+const cart = [];
 
 function addToCart(petId) {
   const pet = pets.find((pet) => pet.breed === petId);
@@ -262,14 +262,9 @@ document.getElementById("cart-items").addEventListener("click", (event) => {
   }
 });
 let total = 0
-let itemPrice = ${petId.price} * ${petId.qty}
 function cartTotal(){
-  if (ca = 0){
-    document.getElementById("tots").style.display = "none"}
-  else 
-    return total
-    document.getElementById("tots").style.display = "block";
-}
+cart.forEach((pet)=>{total += pet.price*pet.qty}
+             }
 
                              //closest item line and get attribute 
 //splice to remove items from cart
