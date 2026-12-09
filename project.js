@@ -233,7 +233,7 @@ function addToCart(petId) {
   showCart();
 }
 function removeItem(petId) {
-  if (cart[petId]===petId) return;
+  if (!cart[petId]) return;
   cart[petId].qty--;
   if (cart[petId].qty === 0) {
     delete cart[petId];
@@ -246,12 +246,12 @@ function showCart() {
 
   if (items.length === 0) {
     cartItems.textContent = "Your cart is empty.";
-    return cart;
+    return;
   }
   cartItems.innerHTML = "";
   for (const petId of items) {
     cartItems.innerHTML +=
-      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button class="remove-btn" data-item="${item.breed}>🗑️</button></p>`;
+      `<p>${petId.breed} — $${petId.price} qty: ${petId.qty}<button class="remove-btn" data-item="${petId.breed}">🗑️</button></p>`;
   }
 }
 
