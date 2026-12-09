@@ -99,10 +99,12 @@ word-wrap: break-word;
     margin-top: 1rem;
     
 }
-.shopping-cart{
-  display:none
+.cart{
+height: 60px;
+    width:60px;
 }
-
+.cart-item{
+    font-size:3rem;}
 
 
 .container {
