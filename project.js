@@ -251,7 +251,7 @@ let total = 0
 function cartTotal(){
   let total = 0
 for (const item of Object.values(cart)) {
-    total += item.price * item.qty;
+    total += petId.price * petId.qty;
   }
 
   return total;
