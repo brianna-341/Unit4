@@ -84,6 +84,15 @@ box-shadow: 0 0 10px rgba(0,0,0,0.3);
   font-weight: 700;
   height: 55vh;
 word-wrap: break-word;
+
+      display: flex;
+  justify-content: space-around;
+  
+  
+  align-items: center; 
+  padding: 10px; /*card top height of content*/
+  border:none;
+
 }
 
 .cart-btn{
@@ -102,7 +111,8 @@ height: 5rem;
     width:4rem;
 }
 .cart-item{
-    font-size:4rem;}
+    font-size:4rem; 
+  margin: 2.5rem 3rem; }
 .remove-btn{height: 2rem;
     padding:0.8rem ;
     background-color: hsl(216, 100%, 80%);
