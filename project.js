@@ -240,6 +240,17 @@ function removeItem(petId) {
   }
   showCart();
 }
+document.getElementById("cart-items").addEventListener("click", (event) => {
+  const removeButton = event.target.closest(".remove-btn");
+  if (removeButton) {
+    removeItem(removeButton.dataset.item);
+  }
+});
+
+let total = 0
+function cartTotal(){
+cart.forEach((pet)=>{total += pet.price*pet.qty}
+}
 function showCart() {
   const cartItems = document.getElementById("cart-items");
   const items = Object.values(cart);
@@ -255,16 +266,7 @@ function showCart() {
   } cartItems.innerHTML += `<h3>Total: $${cartTotal()}</h3>`;
 }
 
-document.getElementById("cart-items").addEventListener("click", (event) => {
-  const removeButton = event.target.closest(".remove-btn");
-  if (removeButton) {
-    removeItem(removeButton.dataset.item);
-  }
-});
-let total = 0
-function cartTotal(){
-cart.forEach((pet)=>{total += pet.price*pet.qty}
-             }
+
 
                              //closest item line and get attribute 
 //splice to remove items from cart
