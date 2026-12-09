@@ -232,7 +232,14 @@ function addToCart(petId) {
   }
   showCart();
 }
-
+function removeItem(petId) {
+  if (cart[petId]===petId) return;
+  cart[petId].qty--;
+  if (cart[petId].qty === 0) {
+    delete cart[petId];
+  }
+  showCart();
+}
 function showCart() {
   const cartItems = document.getElementById("cart-items");
   const items = Object.values(cart);
@@ -244,23 +251,18 @@ function showCart() {
   cartItems.innerHTML = "";
   for (const item of items) {
     cartItems.innerHTML +=
-      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button class="remove-btn" data-item="${item.breed}">Remove</button></p>`;
+      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button class="remove-btn" data-item="${item.breed}">🗑️</button></p>`;
   }
 }
-function removeItem(petId) {
-  if (!cart[petId]) return;
-  cart[petId].qty--;
-  if (cart[petId].qty === 0) {
-    delete cart[petId];
-  }
-  showCart();
-}const popbuttons = document.querySelectorAll(".remove-btn");
+
+const popbuttons = document.querySelectorAll(".remove-btn");
 console.log(popbuttons);
 popbuttons.forEach((popbutton) =>
   popbutton.addEventListener("click", function (event) {
-    const popbutton = event.target.closest(".remove-btn");
-    removeItem(item)
+    const cartcard = event.target.closest(".cartcard");
+    removeItem(petId)
   }
+                             //closest item line and get attribute 
 //splice to remove items from cart
 //let x = cart
 //x.splice(1,1) position of item and removie 1 item
