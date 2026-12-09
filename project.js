@@ -261,7 +261,8 @@ document.getElementById("cart-items").addEventListener("click", (event) => {
     removeItem(removeButton.dataset.item);
   }
 });
-let total = sum.values(cart[petId.price])
+let total = 0
+let itemPrice = ${petId.price} * ${petId.qty}
 function cartTotal(){
   if (ca = 0){
     document.getElementById("tots").style.display = "none"}
