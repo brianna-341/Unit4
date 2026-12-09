@@ -251,18 +251,16 @@ function showCart() {
   cartItems.innerHTML = "";
   for (const petId of items) {
     cartItems.innerHTML +=
-      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button class="remove-btn">🗑️</button></p>`;
+      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button class="remove-btn" data-item="${item.breed}>🗑️</button></p>`;
   }
 }
 
-const popbuttons = document.querySelectorAll(".remove-btn");
-console.log(popbuttons);
-popbuttons.forEach((popbutton) =>
-  popbutton.addEventListener("click", function (event) {
-    const cartcard = event.target.closest(".cart-items);
-    const petId = cartcard.getAttribute("data-item")
-    removeItem(petId)
+document.getElementById("cart-items").addEventListener("click", (event) => {
+  const removeButton = event.target.closest(".remove-btn");
+  if (removeButton) {
+    removeItem(removeButton.dataset.item);
   }
+});
                              //closest item line and get attribute 
 //splice to remove items from cart
 //let x = cart
