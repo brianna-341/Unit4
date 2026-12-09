@@ -261,6 +261,15 @@ document.getElementById("cart-items").addEventListener("click", (event) => {
     removeItem(removeButton.dataset.item);
   }
 });
+let total = 0
+function cartTotal(){
+  if (total = 0){
+    document.getElementById("tots").style.display = "none"}
+  else 
+    sum.values(cart[petId.price])
+    document.getElementById("tots").style.display = "block";
+}
+
                              //closest item line and get attribute 
 //splice to remove items from cart
 //let x = cart
