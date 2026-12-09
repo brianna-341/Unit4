@@ -221,7 +221,7 @@ function hideCartPopup() {
 }
 document.getElementById("popclose").addEventListener("click", hideCartPopup);
 
-const cart = [];
+const cart = {};
 
 function addToCart(petId) {
   const pet = pets.find((pet) => pet.breed === petId);
@@ -252,7 +252,7 @@ function showCart() {
   for (const petId of items) {
     cartItems.innerHTML +=
       `<p>${petId.breed} — $${petId.price} qty: ${petId.qty}<button class="remove-btn" data-item="${petId.breed}">🗑️</button></p>`;
-  }
+  } cartItems.innerHTML += `<h3>Total: $${cartTotal()}</h3>`;
 }
 
 document.getElementById("cart-items").addEventListener("click", (event) => {
