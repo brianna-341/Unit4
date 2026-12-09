@@ -63,38 +63,33 @@ body{
   background-color: white;
   transform: translate(-50%, -50%);
 box-shadow: 0 0 10px rgba(0,0,0,0.3);
-   flex-direction: column;
+   
   align-items: center;
   justify-content: center;
   border: none;
 
-  justify-content: center;
 }
-.title{background-color:black;}
+.tots{margin-bottom: 1rem;
+  text-align: center;
+     background-color:black;}
 
 .pop-content {
- background: lab(18.54% -7.77 -9.77);
-  padding: 5px;
-  border-radius: 5px;
+width: 100%;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: lab(18.54% -7.77 -9.77);
+  color: white;
   text-align: center;
   font-size: 1rem;
   font-weight: 700;
-  height: 40rem;
-    width:40rem;
-    margin-inline: auto;
-word-wrap: break-word;
-  
-    margin-inline: auto;
-word-wrap: break-word;
-    
-
+  overflow-wrap: anywhere;
   border: none;
 }
 
 
 .cart{
-height: 3rem;
-    width:25rem;
+ width: 100%;
+  height: auto;
 }
 .cart-item{
     font-size:4rem; 
