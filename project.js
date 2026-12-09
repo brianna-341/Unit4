@@ -201,7 +201,7 @@ buttons.forEach((button) =>
 
 function showCartPopup(petId) {
   const popup = document.getElementById("pop");
-  popup.style.display = "block";
+  popup.style.display = "flex";
   console.log(`${petId} added to cart`);
 }
 
@@ -213,7 +213,7 @@ function showCartPopup(petId) {
 
 function showBTNCartPopup() {
   showCart();
-  document.getElementById("pop").style.display = "block";
+  document.getElementById("pop").style.display = "flex";
 }
 document.getElementById("popopen").addEventListener("click", showBTNCartPopup);
 function hideCartPopup() {
