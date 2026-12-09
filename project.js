@@ -247,7 +247,6 @@ document.getElementById("cart-items").addEventListener("click", (event) => {
   }
 });
 
-let total = 0
 function cartTotal(){
   let total = 0
 for (const item of Object.values(cart)) {
@@ -269,7 +268,7 @@ function showCart() {
     cartItems.innerHTML +=
       `<p>${petId.breed} — $${petId.price} qty: ${petId.qty}<button class="remove-btn" data-item="${petId.breed}">🗑️</button></p>`;
   } 
-  cartItems.innerHTML += `<h3>Cart total: $${getCartTotal()}</h3>`;
+  cartItems.innerHTML += `<h3>Total: $${cartTotal()}</h3>`;
 }
 
 
