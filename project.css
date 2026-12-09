@@ -56,7 +56,7 @@ body{
     border-radius: 2rem;
     margin-top: 1rem;
 }.pop{
-    display: none;height: 50rem; width: 50rem;
+    display: none;height: 45rem; width: 45rem;
   position: fixed;
   top: 50%;
   left: 50%;
@@ -69,7 +69,7 @@ box-shadow: 0 0 10px rgba(0,0,0,0.3);
     padding:20px;
 }
 .tots{margin-bottom: 1rem;
-  text-align: center;
+  text-align: center;color:black;
     }
 
 .pop-content {
@@ -80,7 +80,7 @@ background: lab(18.54% -7.77 -9.77);
   align-items: center;
   justify-content: center;
   text-align: center;
-    padding: 5px;
+    padding: 15px;
   border-radius: 5px;
   font-size: 1rem;
   font-weight: 700;
