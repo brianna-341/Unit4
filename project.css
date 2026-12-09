@@ -56,34 +56,37 @@ body{
     border-radius: 2rem;
     margin-top: 1rem;
 }.pop{
-  display: none;height: 50rem; width: 50rem;
+    display: none;height: 50rem; width: 50rem;
   position: fixed;
   top: 50%;
   left: 50%;
   background-color: white;
   transform: translate(-50%, -50%);
 box-shadow: 0 0 10px rgba(0,0,0,0.3);
-   
+     flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: none;
-
 }
 .tots{margin-bottom: 1rem;
   text-align: center;
-     background-color:black;}
+    }
 
 .pop-content {
-width: 100%;
-  padding: 1rem;
-  border-radius: 0.5rem;
-  background: lab(18.54% -7.77 -9.77);
-  color: white;
+background: lab(18.54% -7.77 -9.77);
+     width: 40rem;
+  height: 40rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+    padding: 5px;
+  border-radius: 5px;
   text-align: center;
   font-size: 1rem;
   font-weight: 700;
-  overflow-wrap: anywhere;
-  border: none;
+    margin-inline: auto;
+word-wrap: break-word;
 }
 
 
