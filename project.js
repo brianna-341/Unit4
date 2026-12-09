@@ -261,12 +261,12 @@ document.getElementById("cart-items").addEventListener("click", (event) => {
     removeItem(removeButton.dataset.item);
   }
 });
-let total = 0
+let total = sum.values(cart[petId.price])
 function cartTotal(){
-  if (total = 0){
+  if (ca = 0){
     document.getElementById("tots").style.display = "none"}
   else 
-    sum.values(cart[petId.price])
+    return total
     document.getElementById("tots").style.display = "block";
 }
 
