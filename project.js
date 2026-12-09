@@ -246,12 +246,12 @@ function showCart() {
 
   if (items.length === 0) {
     cartItems.textContent = "Your cart is empty.";
-    return;
+    return cart;
   }
   cartItems.innerHTML = "";
-  for (const item of items) {
+  for (const petId of items) {
     cartItems.innerHTML +=
-      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button class="remove-btn" data-item="${item.breed}">🗑️</button></p>`;
+      `<p>${item.breed} — $${item.price} qty: ${item.qty}<button class="remove-btn">🗑️</button></p>`;
   }
 }
 
@@ -259,7 +259,8 @@ const popbuttons = document.querySelectorAll(".remove-btn");
 console.log(popbuttons);
 popbuttons.forEach((popbutton) =>
   popbutton.addEventListener("click", function (event) {
-    const cartcard = event.target.closest(".cartcard");
+    const cartcard = event.target.closest(".cart-items);
+    const petId = cartcard.getAttribute("data-item")
     removeItem(petId)
   }
                              //closest item line and get attribute 
