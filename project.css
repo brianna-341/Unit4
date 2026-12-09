@@ -82,7 +82,8 @@ box-shadow: 0 0 10px rgba(0,0,0,0.3);
   text-align: center;
   font-size: 1rem;
   font-weight: 700;
-  height: 55vh;
+  height: 40rem;
+    width:25rem
 word-wrap: break-word;
 
       display: flex;
@@ -97,12 +98,12 @@ word-wrap: break-word;
 
 .cart-btn{
  
-    height: 4rem;
+    height: 2rem;
     padding:0.8rem ;
     background-color: hsl(216, 100%, 80%);
-    font-size: 2rem;
+    font-size: 1rem;
     cursor:pointer;
-    border-radius: 2rem;
+    border-radius: 1rem;
     margin-top: 1rem;
     
 }
