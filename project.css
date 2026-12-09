@@ -67,13 +67,14 @@ body{
 
 
 .pop {
-  display: none;height: 60vh; width: 60vh;
+  display: none;height: 50vh; width: 50vh;
   position: fixed;
   top: 50%;
   left: 50%;
   background-color: white;
   transform: translate(-50%, -50%);
 box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    font-color:black;
 }
 .pop-content {
  background: lab(18.54% -7.77 -9.77);
@@ -82,7 +83,7 @@ box-shadow: 0 0 10px rgba(0,0,0,0.3);
   text-align: center;
   font-size: 1rem;
   font-weight: 700;
-  height: 40rem;
+  height: 25rem;
     width:25rem
 word-wrap: break-word;
 
@@ -97,27 +98,25 @@ word-wrap: break-word;
 }
 
 .cart-btn{
- 
-    height: 2rem;
-    padding:0.8rem ;
-    background-color: hsl(216, 100%, 80%);
-    font-size: 1rem;
-    cursor:pointer;
-    border-radius: 1rem;
-    margin-top: 1rem;
-    
-}
-.cart{
-height: 3rem;
-    width:10rem;
-}
-.cart-item{
-    font-size:4rem; 
-  margin: 2.5rem 3rem; }
-.remove-btn{height: 2rem;
+  height: 4rem;
     padding:0.8rem ;
     background-color: hsl(216, 100%, 80%);
     font-size: 2rem;
+    cursor:pointer;
+    border-radius: 2rem;
+    margin-top: 1rem;
+}
+.cart{
+height: 3rem;
+    width:25rem;
+}
+.cart-item{
+    font-size:4rem; 
+  margin:.5rem 1rem; }
+.remove-btn{height: 2rem;
+    padding:0.8rem ;
+    background-color: hsl(216, 100%, 80%);
+    font-size: 1rem;
     cursor:pointer;
     border-radius: 2rem;
     margin-top: 1rem;}
