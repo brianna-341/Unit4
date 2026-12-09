@@ -249,7 +249,12 @@ document.getElementById("cart-items").addEventListener("click", (event) => {
 
 let total = 0
 function cartTotal(){
-cart.forEach((pet)=>{total += pet.price*pet.qty}
+  let total = 0
+for (const item of Object.values(cart)) {
+    total += item.price * item.qty;
+  }
+
+  return total;
 }
 function showCart() {
   const cartItems = document.getElementById("cart-items");
@@ -263,7 +268,9 @@ function showCart() {
   for (const petId of items) {
     cartItems.innerHTML +=
       `<p>${petId.breed} — $${petId.price} qty: ${petId.qty}<button class="remove-btn" data-item="${petId.breed}">🗑️</button></p>`;
-  } cartItems.innerHTML += `<h3>Total: $${cartTotal()}</h3>`;
+  } 
+  html += `<h3>Cart total: $${getCartTotal()}</h3>`;
+  cartItems.innerHTML = html;
 }
 
 
